@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Raju Kumar – Data analyst &amp; entrepreneur</title>
+<meta name="claude:search" content="Personal portfolio website of Raju Kumar, a data analyst, entrepreneur and trader based in Goa. It has a hero with a wave-shaped price chart, a short about section, what he does, an education timeline, interests and an email contact. Light sea-foam look with dark mode. Similar to a personal résumé site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF5F3; --ink:#0E2B35; --muted:#47636D; --sea:#1F6F6B; --accent:#D9822B; --line:#C3D7D2; --btn-ink:#0E2B35;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0B1F27;--ink:#E6F1EE;--muted:#9BB5B2;--sea:#5CC1B5;--accent:#F0A44C;--line:#22424C;--btn-ink:#0B1F27;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0B1F27;--ink:#E6F1EE;--muted:#9BB5B2;--sea:#5CC1B5;--accent:#F0A44C;--line:#22424C;--btn-ink:#0B1F27;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.5rem}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:1.4rem 0;gap:1rem;flex-wrap:wrap}
+.logo{font:800 1.15rem Bricolage Grotesque,Figtree,sans-serif;text-decoration:none;letter-spacing:-.01em}
+nav{display:flex;gap:1.4rem;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--muted);font-weight:600;font-size:.97rem}
+nav a:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:2.5rem;align-items:center;padding:3.5rem 0 4.5rem}
+h1{font:800 clamp(3.2rem,9vw,6.2rem)/.95 "Bricolage Grotesque",Figtree,sans-serif;letter-spacing:-.035em;margin:0 0 1.4rem}
+.lead{font-size:1.25rem;line-height:1.5;color:var(--muted);max-width:30ch;margin:0 0 2rem}
+.btns{display:flex;gap:.9rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.8rem 1.4rem;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--ink)}
+.btn.main{background:var(--accent);border-color:var(--accent);color:var(--btn-ink)}
+.btn:hover{transform:translateY(-2px)}
+.btn{transition:transform .15s}
+.chart{width:100%;height:auto;display:block}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.chart .line{fill:none;stroke:var(--sea);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.chart .area{fill:var(--sea);opacity:.12}
+.chart .dot{fill:var(--accent)}
+.chart text{fill:var(--muted);font:600 12px Figtree,sans-serif}
+@media (prefers-reduced-motion:no-preference){
+  .chart .line{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.4s ease-out .3s forwards}
+  .chart .dot{opacity:0;animation:pop .3s ease-out 2.6s forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes pop{to{opacity:1}}
+}
+section{display:grid;grid-template-columns:200px 1fr;gap:2rem;padding:3rem 0;border-top:1px solid var(--line)}
+h2{font:800 1.7rem/1.1 "Bricolage Grotesque",Figtree,sans-serif;letter-spacing:-.02em;margin:0}
+.about p{margin:0 0 1rem;max-width:62ch}
+.work{list-style:none;margin:0;padding:0}
+.work li{padding:0 0 1.5rem;margin:0 0 1.5rem;border-bottom:1px solid var(--line)}
+.work li:last-child{border:0;margin:0;padding:0}
+h3{font:500 1.35rem/1.2 "Bricolage Grotesque",Figtree,sans-serif;margin:0 0 .3rem}
+.work p,.tl p{margin:0;color:var(--muted);max-width:56ch}
+.tl{list-style:none;margin:0;padding:0 0 0 1.6rem;border-left:2px solid var(--sea)}
+.tl li{position:relative;padding:0 0 1.6rem}
+.tl li:last-child{padding:0}
+.tl li::before{content:"";position:absolute;left:calc(-1.6rem - 7px);top:.5rem;width:12px;height:12px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.tl time{font-weight:600;color:var(--sea)}
+.tags{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none;margin:0;padding:0}
+.tags li{border:1.5px solid var(--line);border-radius:999px;padding:.35rem 1rem}
+.contact a.mail{font:800 clamp(1.4rem,4.5vw,2.4rem)/1.2 "Bricolage Grotesque",Figtree,sans-serif;letter-spacing:-.02em;word-break:break-all;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:6px}
+.contact p{margin:0 0 1rem;color:var(--muted)}
+footer{padding:2rem 0 3rem;border-top:1px solid var(--line);color:var(--muted);font-size:.93rem}
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;padding-top:1.5rem}
+  section{grid-template-columns:1fr;gap:1.2rem;padding:2.4rem 0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="#top">Raju Kumar</a>
+    <nav aria-label="Sections">
+      <a href="#about">About</a><a href="#work">What I do</a><a href="#education">Education</a><a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <h1>Raju Kumar</h1>
+        <p class="lead">Data analyst and entrepreneur, running hotel, restaurant and trading ventures from Goa.</p>
+        <div class="btns">
+          <a class="btn main" href="mailto:kumarraju29091@gmail.com">Email me</a>
+          <a class="btn" href="#work">See what I do</a>
+        </div>
+      </div>
+      <svg class="chart" viewBox="0 0 600 340" role="img" aria-label="A line chart that rises and falls like sea waves, ending on an upward point">
+        <g class="grid"><line x1="0" y1="60" x2="600" y2="60"/><line x1="0" y1="130" x2="600" y2="130"/><line x1="0" y1="200" x2="600" y2="200"/><line x1="0" y1="270" x2="600" y2="270"/></g>
+        <path class="area" d="M0 250 C50 210 80 280 130 240 S210 150 260 190 S340 270 390 220 S470 90 520 120 S570 60 590 50 L590 320 L0 320Z"/>
+        <path class="line" d="M0 250 C50 210 80 280 130 240 S210 150 260 190 S340 270 390 220 S470 90 520 120 S570 60 590 50"/>
+        <circle class="dot" cx="590" cy="50" r="9"/>
+        <text x="8" y="334">Data</text><text x="300" y="334" text-anchor="middle">Markets</text><text x="592" y="334" text-anchor="end">Goa shoreline</text>
+      </svg>
+    </div>
+
+    <section id="about" class="about">
+      <h2>About</h2>
+      <div>
+        <p>I’m an ambitious, family-oriented person who likes turning numbers into decisions and ideas into running businesses.</p>
+        <p>I studied computer science and engineering, from a diploma to a B.Tech, and now apply it to data analysis, the hospitality business and financial markets.</p>
+        <p>I believe in honesty, hard work and mutual respect, and I enjoy travelling and learning something new every year.</p>
+      </div>
+    </section>
+
+    <section id="work">
+      <h2>What I do</h2>
+      <ul class="work">
+        <li><h3>Data analysis</h3><p>Reading data to find what matters, backed by a B.Tech in Computer Science &amp; Engineering.</p></li>
+        <li><h3>Hotel and restaurant business</h3><p>Managing hospitality ventures from Goa, with a focus on good service and steady growth.</p></li>
+        <li><h3>Financial market trading</h3><p>Active in trading and investing, treating the market as a daily lesson in discipline.</p></li>
+      </ul>
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      <ol class="tl">
+        <li><time>2020</time><h3>10th, BSEB</h3><p>Board of Secondary Education, Patna</p></li>
+        <li><time>2023</time><h3>12th (PCMB), NIOS</h3><p>National Institute of Open Schooling, Delhi</p></li>
+        <li><time>2023</time><h3>Diploma in Computer Science &amp; Engineering</h3><p>BTEUP, Uttar Pradesh. Dr. K. N. Modi Engineering College, Modinagar</p></li>
+        <li><time>2026</time><h3>B.Tech in Computer Science &amp; Engineering</h3><p>Regional College for Education Research &amp; Technology, Jaipur (Rajasthan Technical University)</p></li>
+      </ol>
+    </section>
+
+    <section id="interests">
+      <h2>Outside work</h2>
+      <ul class="tags">
+        <li>Chess</li><li>Ludo</li><li>Travelling</li><li>Music</li><li>Gaming</li><li>Watching videos</li><li>Trading &amp; investing</li>
+      </ul>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2>Contact</h2>
+      <div>
+        <p>For business, data work or just to say hello, write to me.</p>
+        <a class="mail" href="mailto:kumarraju29091@gmail.com">kumarraju29091@gmail.com</a>
+        <p style="margin-top:1rem">Based in Goa, India</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 Raju Kumar</footer>
+</div>
+</body>
+</html>
